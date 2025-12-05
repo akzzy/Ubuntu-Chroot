@@ -1,6 +1,236 @@
 # Changelog
 
-## v4.3 (2025-12-03)
+## v4.6 (2025-12-05)
 
+- source: cleaned-up whitespaces in the entire repo
+- rootfs: docker: always use host's network when running containers
 - webui: fixed stuttering in the console log
 - chrootmgr: fix mount propagation issues when running docker containers
+- boot script: send a notification to the userspace when chroot started/failed to start when using the boot service
+- chrootmgr: remove temporary files upon uninstallation
+- module: update the module description according to the chroot status
+- chrootmgr, webui: add toggle for Android optimizations (doze/phantom process killing)
+- webui: check ubuntu-chroot command availability before using symlink, fallback to full script path
+- readme: clarify known issues related to KernelSU limitations and provide detailed explanations
+- readme: added a section for known issues and their explanations
+- readme: enhanced docs for Access the GUI
+- readme: added documentation for starting up the GUI
+- readme: updated credits
+- github: added bug report template
+- rootfs: added an udev rule for USB device authorization
+- rootfs: fixed issues where the custom aliases are not available in non-login shells
+- webui: fixed the status bar in high DPI screens
+- module: show a notice to users if they are using the in-built module updater in root managers
+- workflow: auto update the release description with the changelog
+- webui: added ubuntu loading dots to the webui loading screen
+- webui: fixed initial load takes too much time
+- webui: fixed typo related to stopping the chroot
+- webui: show stopping animations related to network utilities when stopping/restarting the chroot
+- webui: use a smooth animation when displaying console logs
+- webui: fix forward nat status checking issues
+- chrootmgr: disable phantom process killing to prevent chroot from killing in newer versions of Android
+- webui: auto-adjust the console box height based on screen height
+- Remove `version`, `updateJson` and `versionCode` from module.prop
+- Use `printf` instead of `sed`
+- rootfs: added a script to download and decompress the linux-firmware
+- readme: added notes about to-do
+- readme: refined requirements
+- readme: added the new NAT share feature, added new screenshots
+- webui: fixed critical bugs related to running actions
+- cli: remove any reference to vnc/rdp from the cli first user setup
+- webui: scrollback and misc improvements
+- chrootmgr: fix the filesystem before backing up the chroot in rootfs.img mode
+- webui: micro-optimized the UI elements and fixed minor bugs
+- webui: fixed issues related to hotspot channel loading from the localstorage
+- readme: updated credits
+- webui: completely re-wrote from scratch, centralized everything in seperated functions and files
+- webui: introduced a way to route the localhost traffic through a specific interface
+- readme: updated credits for the banner image
+- readme: moved the Kernel Requirements to the bottom of the page
+- readme: fix ups and enhancements
+- readme: added webui screenshots
+- source: initial README drop
+- experimental-features: refined
+- chrootmgr; critical: use more safer mount flags in sparse image mode to avoid kernel panics
+- updates: refined
+- rootfs: added some cool aliases and functions to the bashrc
+- chrootmgr, module: micro-optimize the sparse image creating/mounting logic
+- chrootmgr: enable ipv4 forwarding when starting chroot
+- CRITICAL: chrootmgr: Final fix for the internet issue in legacy Android devices
+- fixed apt does not have internet access in legacy devices, only when using the `run_in_chroot` function
+- module: don't override the post_exec script everytime the user installs a new update
+- CRITICAL: chrootmgr: fixed internet in old legacy devices !
+- webui: give users to make a sparse image up to 512GB
+- CRITICAL: chrootmgr: don't restore SELinux to Enforcing after stopping the chroot
+- module: bump v3.2
+- rootfs: fix Weird wifi interface names making when an external adapter plugged in
+- chrootmgr: fix USB device authorization to detect external WIFI adapters
+- chrootmgr: added firmware loading mechanism if the device supports it
+- Update CHANGELOG.md
+- workflow: added ability to only build the update zip if there are no major rootfs updates there
+- chrootmgr: umount gvfs and binfmt_misc when stopping the chroot
+- module: bump version v3
+- CLI: Switch to Ubuntu 24.04 LTS (Noble) from 22.04
+- module: bump version v2.53
+- updater: completely re-wrote from scratch
+- rootfs: fixed apt issues
+- workflow: fixed the version fetching issues
+- updates: fixed a syntax issue in v2520
+- Fix updater to apply all available updates beyond module version
+- Modify advanced_mount to only create target directory if it doesn't exist
+- Fix Dockerfile syntax error by changing nested here document delimiter
+- Add MIT License
+- module: bump version v.2.52
+- Add udev support for USB device access in chroot environment
+- chrootmgr: mount /dev with devtmpfs when the support is available in the kernel.
+- gui: fixed a weird issue saying /system/bin/sh not found when setting up the user
+- chrootmgr: hardened the uninstallation process
+- update_meta: fix fetching up the last tag
+- build_zip: exluce CHANGELOG.md
+- module: bump version to v2.51
+- CRITICAL: chrootmgr: added mount points detection before uninstalling the chroot
+- webui: fix UI refresh for fstrim and resizeSparse
+- rootfs: removed jdk installation as it adds so much bloat to the rootfs.tar.gz
+- module: added missing updateJson
+- app.js: cleanup
+- source: moved the restore and uninstall function to the chroot.sh to avoid complexity
+- chrootmgr: allocate more space for temporary file systems
+- CRITICAL: chrootmgr: fix backup not working in the rootfs.ig method
+- webui: fixed the floating closing button when updating the chroot
+- CRITICAL: chrootmgr: fixed the internet bug !
+- updater: simplified the logic
+- updates: added latest updates for v2.5
+- fix ci
+- rootfs: added running x86_64 binaries support
+- webui: add warning for debug mode about potential Docker issues
+- updated gitignore
+- module: don't use barrier=0 when mounting the image
+- webui: fixd some UI glitches
+- ci: properly handle ota updates in modules (update.json)
+- workflow: created to build both CLI and GUI modules in one shot
+- rootfs: install qemu, regen updates
+- feat: run fstrim before stopping chroot when using sparse image method
+- fix: add filesystem integrity check before mounting to prevent kernel panics during restart
+- webui: added a button to copy the console log
+- webui: disabled the weird resize handler in the post exec text box
+- webui: improve footer styling with GitHub branding
+- webui: fix UI flicker during status refresh
+- chrootmgr: only stop chroot if it was not running before fstrim
+- post-exec: small improvements
+- webui: refine the hotspot warning
+- fix: quote hotspot arguments to support SSIDs with spaces and Unicode
+- improve truncate reliability: prefer built-in over busybox
+- debug: improve kernel feature detection and warnings
+- source: introduced the debug mode
+- fix: stop the chroot after executing the fstrim process
+- module: enhanced verbose when using experimental flags
+- chrootmgr, webui: added an option to resize the sparse image
+- webui: added an option to trim the sparse image using the UI
+- feat: implement discard mount and fstrim for sparse image storage reclamation
+- fix: export TMPDIR=/tmp globally to fix mktemp/dpkg cache issues
+- fix: run internet fix filesystem operations within namespace context
+- fix: replace kernel config detection with direct namespace testing
+- feat: sync namespace handling across all chroot tools
+- chrootmgr: don't isolate network access
+- added fallbacks
+- chrootmgr: pure namespace isolation 2.0 !
+- webui: disable the UI elements in hotspot actions
+- webui: restart the chroot after the completion of an update
+- webui: fix ui elements not getting disabled for the 2nd time :)
+- rootfs: install docker by default
+- fix: remove user namespace from create_namespace
+- feat: add System V IPC kernel check and warning
+- feat: add Qt and XDG environment variables globally
+- fix: handle orphaned sparse image mounts after reboot
+- webui: disable the migrate button if it is already migrated
+- refactor: remove hardcoded paths from sparsemgr.sh
+- webui: use the simpler `ubuntu-chroot` command for the login command
+- webui: use short ubuntu-chroot command when symlink exists
+- fix: restore TMPDIR=/tmp environment variable
+- chroot: implement isolated proc and sysfs filesystems
+- chroot: add unshare fallback logic
+- chroot: implement advanced namespace isolation
+- ota: fix version recording for proper update tracking
+- webui: fix hotspot warning SVG color to match theme
+- webui: make warning buttons more prominent in light mode
+- webui: fix various UI issues
+- fix typo
+- ota-updater: enhanced the logging
+- module: bump v2.5
+- webui: cleanup
+- chrootmgr: convert the post exec script to base64, then run it inline without saving
+- webui: fixed a random exit:1 log appears during uninstallation of the chroot
+- chrootmgr: capture the entire root for the tarball
+- module: re-wrote the installer
+- chrootmgr: create a proper backup function to back up contents form both image and the directory based chroot
+- chrootmgr: proper run_in_chroot handling
+- webui: fixed issues with UI buttons not disabled properly when the chroot is not found
+- webui: implement experimental sparse image feature
+- webui: cleanup
+- webui: always make the post exec script executable when saving
+- webui: only remove the rootfs folder, not the essential scripts and files
+- webui: lockdown everything when a task is running
+- webui: implemented comprehensive backup and restore functionality
+- webui: make the 'Update Chroot' and 'Uninstall Chroot' buttons properly aligned with each other
+- webui: fixed an issue hotspot ui shows empty 2.4Ghz channel list on init
+- webui: fixed hotspot detection
+- updater: log the output of the commands runing inside the chroot during an update
+- source: implement a fully functional OTA updater
+- rootfs: install proper tools for hotspot
+- webui: added an icon to view the password
+- webui:  disabled text selection globally in unnecessary UI elements
+- fix issues in clear & refresh buttons
+- webui: added a warning about creating 5GHz hotspots
+- webui: added proper start and stop button disable/enable
+- webui: added 5Ghz/2GHz hotspot creation support to forward the VNC traffic
+- webui: removed the global namespace warning as it is not needed anymore
+- module: clarify susfs warning
+- module: create a symlink called `ubuntu-chroot` to /system/bin
+- chrootmgr: only mount devices cgroup if it is available
+- module: remove the susfs check again, but show a harmless warning
+- webui: refined uninstallation logs
+- webui: refined the status messages
+- chrootmgr: run namespace commands with busybox
+- module: bump version v1.5
+- rootfs: properly set up bash completion
+- supress the output of sysctl command
+- rootfs: exit the shell after creating the user
+- chrootmgr: use xterm as the default
+- tmp: doze fix
+- chrootmgr: fix cannot log into the normal user accounts after the namespace isolation
+- chrootmgr: proper namespace isolation
+- rootfs: do not log into the created user after the setup
+- refined the magisk warning
+- removed adb installation because the built chroot lacks the adb binaries for some reason
+- rootfs: install sdk platform tools and heimdall
+- module: added root method check and global namespace enable for KSU and AP
+- don't mount /system, mount /config if possible
+- rewrite the entire chrootmgr script
+- silent the output when using the login command
+- workflow: fixing the version in the rootfs filename
+- rootfs: fix locales
+- post-exec: start dbus service by default, cleanup
+- chrootmgr: fix up paths
+- use base64 conversion for post-script exec script saving
+- webui: logic enhancements
+- chrootmgr: removed conflicting kernel-builder hostname
+- fix the margin below Namespace warning
+- webui: fix issues with namespace warning
+- chrootmgr: restore the original selinux state when stopping
+- docker: remove the duplicate welcome message
+- webui: redesign some UI elements
+- webui: added a settings page
+- fix build issues
+- Build docker container, introduce workflow
+- simplified login mechanism
+- added .gitignore
+- added detection of regular users
+- installer: auto-detect the tarball name
+- fixes
+- fixes
+- module: basic function wire-up
+- webui: updated the logo, re-define the dark mode colors
+- webui: added logo
+- fixing the header
+- webui: added a warning about global namespaces
+- source: initial upload
